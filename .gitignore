@@ -4,6 +4,8 @@ AGENTS.override.md
 settings.local.json
 
 .DS_Store
+# `rex skill setup` が生成するスタブ。中身はインストール済みの rex に委譲するので管理しない
+.agents/skills/rex/
 
 .sushidesu
 
