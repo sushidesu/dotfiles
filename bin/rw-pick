@@ -291,6 +291,10 @@ expand_bind="l:transform:if [ {1} = W ] && [ ! -e '$EXPANDED_DIR/{2}' ]; then ec
 fold_bind="h:transform:if [ {1} = B ]; then echo \"execute-silent(rm -f '$EXPANDED_DIR/{6}')+reload('$self' list)\"; elif [ {1} = W ] && [ -e '$EXPANDED_DIR/{2}' ]; then echo \"execute-silent(rm -f '$EXPANDED_DIR/{2}')+reload('$self' list)\"; fi"
 nav_keys='j,k,l,h,q,g,G,x'
 
+# The preview is a block's screen, captured at that block's own width and
+# padded to it. Wrapping it into the narrower preview pane splits every row in
+# two, so the preview crops (nowrap) instead, like a cropped screenshot.
+
 selected=$(
   candidates | fzf \
     --ansi \
@@ -332,7 +336,7 @@ selected=$(
              fi
              ;;
       esac' \
-    --preview-window='right,55%,wrap'
+    --preview-window='right,55%,nowrap'
 ) || exit 0
 
 [[ -z "$selected" ]] && exit 0
