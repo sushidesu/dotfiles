@@ -26,7 +26,8 @@ source "$DOTPATH/scripts/colors.sh"
 # Entries the directory sweeps skip: repo metadata, docs, and dirs whose
 # contents are linked selectively by plan_links below. ~/.config/herdr also
 # holds runtime state (sockets, logs), so only its config file is linked.
-EXCLUDE_PATH=(".git" ".gitattributes" ".config" ".config/herdr" ".agents" ".claude-work" ".pi" "home" "roles" "scripts" "AGENTS.md" "CLAUDE.md" "README.md")
+# .claude is Claude Code's project dir for this repo, not a dotfile.
+EXCLUDE_PATH=(".git" ".gitattributes" ".claude" ".config" ".config/herdr" ".agents" ".claude-work" ".pi" "home" "roles" "scripts" "AGENTS.md" "CLAUDE.md" "README.md")
 EXCLUDE_FILES=(".DS_Store")
 
 is_excluded() {
