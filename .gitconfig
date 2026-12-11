@@ -60,7 +60,9 @@
 # per-machine state: a device id and the versions whose changelogs it has
 # shown. Strip them when staging so only real settings reach the repo; the
 # live file keeps them. required: a machine without jq fails loudly instead
-# of committing the state.
+# of committing the state. smudge passes the file through unchanged: a
+# required filter without one makes every checkout of the file fail.
 [filter "pi-settings"]
 	clean = jq --indent 2 'del(.deviceId, .lastChangelogVersion, .extensionChangelogVersions)'
+	smudge = cat
 	required = true
