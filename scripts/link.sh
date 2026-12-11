@@ -75,8 +75,10 @@ plan_links() {
   plan_dir_entries "$DOTPATH/home" "$HOME"
 
   # the work profile imports the shared ~/AGENTS.md and adds work-only rules;
-  # ~/.claude-work also holds runtime state, so link only the file
+  # ~/.claude-work also holds runtime state (its skills dir included), so link
+  # the file and each skill rather than whole dirs
   printf '%s\t%s\n' "$DOTPATH/.claude-work/CLAUDE.md" "$HOME/.claude-work/CLAUDE.md"
+  plan_dir_entries "$DOTPATH/.agents/skills" "$HOME/.claude-work/skills"
 }
 
 # Sets STATE to "ok", "missing", "elsewhere" (a link to another path) or

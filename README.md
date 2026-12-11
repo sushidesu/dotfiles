@@ -30,4 +30,4 @@ git -C ~/.dotfiles remote set-url origin git@github.com:sushidesu/dotfiles.git
 
 - Tools: CLI tools in `.config/mise/config.toml`; the rest per role in `roles/<role>/` (`Brewfile`, `install.sh`, shell inits in `zsh/`)
 - Links: `scripts/link.sh` links files into `$HOME`. It never overwrites anything; `link.sh --check` runs at every shell start and reports links that tools replaced with regular files
-- Agents: shared instructions in `home/AGENTS.md` (`~/AGENTS.md`, `~/CLAUDE.md`), work-profile additions in `.claude-work/CLAUDE.md`, skills in `.agents/skills` (`~/.agents/skills` for pi and codex, `~/.claude/skills` for Claude Code)
+- Agents: shared instructions in `home/AGENTS.md` (`~/AGENTS.md`, `~/CLAUDE.md`), work-profile additions in `.claude-work/CLAUDE.md`, skills in `.agents/skills` (`~/.agents/skills` for pi and codex, `~/.claude/skills` for Claude Code, each skill linked into `~/.claude-work/skills` for the work profile)
