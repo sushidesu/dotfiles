@@ -51,4 +51,4 @@ source "$HOME/.zsh/functions.zsh"
 path=("$HOME/.local/bin" $path)
 
 # Report links that tools replaced with regular files; silent when all is well
-"$DOTPATH/scripts/link.sh" --check
+"$DOTPATH/scripts/link.sh" --check >&2 || true

@@ -51,6 +51,9 @@ plan_dir_entries() {
   done
 }
 
+# These directories also receive downloads and local state from the agents.
+SKILL_DIRS=("$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.claude-work/skills")
+
 # The single list of links, as "from<TAB>to" lines; both modes read it.
 plan_links() {
   plan_dir_entries "$DOTPATH" "$HOME"
@@ -62,23 +65,29 @@ plan_links() {
   # mcp-auth.json, models-store.json), and extensions/ is written by other
   # tools (moshi-hook installs its extension there), so link file by file.
   # Packages in settings.json are installed by pi itself on first launch.
-  local path
-  while IFS= read -r -d '' path; do
-    printf '%s\t%s\n' "$path" "$HOME/.pi/agent/${path#"$DOTPATH/.pi/agent/"}"
-  done < <(find "$DOTPATH/.pi/agent" -type f ! -name .DS_Store -print0 | sort -z)
+  local path skill dir
+  git -C "$DOTPATH" ls-files -z -- .pi/agent/ ':(glob).agents/skills/*/SKILL.md' |
+    while IFS= read -r -d '' path; do
+      if [[ ! -f "$DOTPATH/$path" ]]; then
+        echo "dotfiles: missing source: $path" >&2
+        return 1
+      fi
+      case "$path" in
+        .pi/agent/*) printf '%s\t%s\n' "$DOTPATH/$path" "$HOME/$path" ;;
+        .agents/skills/*)
+          skill=${path%/SKILL.md}
+          for dir in "${SKILL_DIRS[@]}"; do
+            printf '%s\t%s\n' "$DOTPATH/$skill" "$dir/${skill##*/}"
+          done
+          ;;
+      esac
+    done || return 1
 
-  # Skills live in the Agent Skills location, which pi and codex read;
-  # Claude Code only reads its own dir, so it gets a second link
-  printf '%s\t%s\n' "$DOTPATH/.agents/skills" "$HOME/.agents/skills"
-  printf '%s\t%s\n' "$DOTPATH/.agents/skills" "$HOME/.claude/skills"
-
-  plan_dir_entries "$DOTPATH/home" "$HOME"
-
-  # the work profile imports the shared ~/AGENTS.md and adds work-only rules;
-  # ~/.claude-work also holds runtime state (its skills dir included), so link
-  # the file and each skill rather than whole dirs
+  # Use each agent's user scope. A ~/CLAUDE.md can shadow project AGENTS.md.
+  for path in .codex/AGENTS.md .pi/agent/AGENTS.md .claude/CLAUDE.md; do
+    printf '%s\t%s\n' "$DOTPATH/home/AGENTS.md" "$HOME/$path"
+  done
   printf '%s\t%s\n' "$DOTPATH/.claude-work/CLAUDE.md" "$HOME/.claude-work/CLAUDE.md"
-  plan_dir_entries "$DOTPATH/.agents/skills" "$HOME/.claude-work/skills"
 }
 
 # Sets STATE to "ok", "missing", "elsewhere" (a link to another path) or
@@ -110,7 +119,7 @@ do_link() {
       elsewhere) echo -e "${C_YE}warn${NC} $to links to $(readlink "$to"), not $from" ;;
       replaced) echo -e "${C_YE}warn${NC} $to already exists; remove it to link $from" ;;
     esac
-  done < <(plan_links)
+  done
 }
 
 do_check() {
@@ -123,12 +132,24 @@ do_check() {
       elsewhere) echo -e "${C_YE}dotfiles${NC} $to links to $(readlink "$to"), not the repo"; problems=1 ;;
       replaced) echo -e "${C_YE}dotfiles${NC} $to was replaced by a regular file; compare with: diff $from $to"; problems=1 ;;
     esac
-  done < <(plan_links)
+  done
   return $problems
 }
 
 case "${1:-}" in
-  "") do_link ;;
-  --check) do_check ;;
+  "") action=do_link ;;
+  --check) action=do_check ;;
   *) echo "usage: link.sh [--check]" >&2; exit 2 ;;
 esac
+
+# Never create child links through a legacy link back into the repository.
+for dir in "${SKILL_DIRS[@]}"; do
+  if [[ -L "$dir" || ( -e "$dir" && ! -d "$dir" ) ]]; then
+    echo "dotfiles: expected a directory at $dir (see README.md for migration)" >&2
+    exit 1
+  fi
+done
+
+# Finish discovery first so a failed git command cannot silently skip links.
+plan=$(plan_links)
+"$action" <<< "$plan"

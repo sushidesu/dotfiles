@@ -1,4 +1,4 @@
-@~/AGENTS.md
+@~/.dotfiles/home/AGENTS.md
 
 This session runs under the work profile: `wclaude` = `CLAUDE_CONFIG_DIR=~/.claude-work claude`.
 
