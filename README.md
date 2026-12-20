@@ -1,39 +1,29 @@
 # dotfiles
 
-Personal dotfiles for macOS, shared by machines with different roles:
-
-- `laptop` — the MacBook
-- `server` — the Mac mini: reached from the phone over Tailscale + mosh (Moshi), running agents inside herdr
+Personal macOS configuration for a MacBook (`laptop`) and a Mac mini (`server`).
 
 ## Setup
 
-Install [Homebrew](https://brew.sh), clone to `~/.dotfiles` (the location is fixed; `.zshenv` and scripts depend on it), then bootstrap with the machine's role:
+Install [Homebrew](https://brew.sh) and clone the repository to the required path, `~/.dotfiles`.
 
 ```sh
 git clone https://github.com/sushidesu/dotfiles.git ~/.dotfiles
-~/.dotfiles/scripts/bootstrap.sh <laptop|server>
+cd ~/.dotfiles
 ```
 
-`bootstrap.sh` records the role in `~/.config/dotfiles/role`, installs the tools declared by `roles/common` and `roles/<role>`, links the dotfiles, and installs mise and its tools. It is safe to rerun.
+- **MacBook** — Run `./scripts/bootstrap.sh laptop`.
+- **Mac mini** — Run `./scripts/bootstrap.sh server`. Install Tailscale, sign in, then run `moshi-hook host setup` to pair with Moshi.
 
-Both roles use mise for AWS CLI, gcloud and rclone. Bootstrap uses uv to install `~/.local/bin/python3.13` for gcloud. When migrating, check `whence -pa aws aws_completer gcloud` for older installers' entries in `~/.local/bin` or shell startup files.
+## Updating dotfiles
 
-Steps that need an account or a GUI stay manual:
+Edit linked files in `~/.dotfiles`. After pulling or adding new link targets, run `./scripts/link.sh` from the repository root. It creates missing links and preserves existing files. Interactive zsh runs `./scripts/link.sh --check` at startup and warns about missing or replaced links.
 
-- server: install the Tailscale app and sign in; pair with the Moshi app (`moshi-hook host setup`)
-
-To push over SSH once keys are set up:
-
-```sh
-git -C ~/.dotfiles remote set-url origin git@github.com:sushidesu/dotfiles.git
-```
-
-## Layout
-
-- Tools: CLI tools in `.config/mise/config.toml`; the rest per role in `roles/<role>/` (`Brewfile`, `install.sh`, shell inits in `zsh/`)
-- Links: run `scripts/link.sh` after pulling new entries. It creates missing links and preserves existing files. Interactive zsh runs `scripts/link.sh --check` and prints warnings. Run the check directly for a nonzero exit on drift. Run `bash scripts/test-link.sh` to test in a temporary home.
+Add CLI tools to `.config/mise/config.toml`. For tools outside mise, use `roles/common/` or `roles/<role>/`.
 
 ## Agent configuration
+
+Edit `home/AGENTS.md` for shared instructions. The work profile imports it and adds rules from `.claude-work/CLAUDE.md`.
+To share a skill, add `.agents/skills/<name>/SKILL.md` to Git and run `./scripts/link.sh`.
 
 | Agent | User instructions | Shared skills |
 | --- | --- | --- |
@@ -42,13 +32,9 @@ git -C ~/.dotfiles remote set-url origin git@github.com:sushidesu/dotfiles.git
 | Claude | `~/.claude/CLAUDE.md` | `~/.claude/skills/` |
 | wclaude | `~/.claude-work/CLAUDE.md` | `~/.claude-work/skills/` |
 
-Edit `home/AGENTS.md` for shared instructions. The work profile imports it and adds its own rules. The repository's top-level `AGENTS.md` and `CLAUDE.md` apply to this project.
-
-To share a skill, add `.agents/skills/<name>/SKILL.md` to Git and run `scripts/link.sh`. Each agent owns its skills directory. Only individual tracked skills are linked, so Claude downloads and local tools can write their own files there. Pi settings under `.pi/agent/` also need to be tracked to be linked.
-
 ### Migrating from whole-directory links
 
-1. Close the agents and back up `~/.dotfiles/.agents/skills`, including hidden and untracked files. Check the existing links with `ls -ld ~/.agents/skills ~/.claude/skills ~/AGENTS.md ~/CLAUDE.md`.
-2. Move aside only the old symlinks pointing into this repository. Keep any real directories and files. Check `~/.claude-work/skills/` for old links to generated data such as `synced` and move those links aside too.
-3. Run `scripts/link.sh`. Move `synced/` and `.trash/` from the repository into the personal `~/.claude/skills/` directory. Keep other untracked skills in their respective agents' directories. Check for name collisions before moving anything.
-4. Run `scripts/link.sh --check` and review `git status` before restarting the agents.
+1. Close the agents and back up `~/.dotfiles/.agents/skills/`, including hidden and untracked files.
+2. Inspect `~/.agents/skills`, `~/.claude/skills`, `~/AGENTS.md` and `~/CLAUDE.md` with `ls -ld`. Move aside only symlinks into this repository. Also move aside any links to generated data such as `synced` under `~/.claude-work/skills/`.
+3. Run `./scripts/link.sh`. Move any `synced/` and `.trash/` from `.agents/skills/` into `~/.claude/skills/` and other untracked skills into their agents' directories. Preserve existing files at each destination.
+4. Run `./scripts/link.sh --check` and review `git status` before restarting the agents.
