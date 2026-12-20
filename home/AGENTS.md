@@ -13,3 +13,9 @@ Code only the intended path. A fallback is unnecessary complexity that hides a r
 Tests verify behavior. Keep them independent of implementation details — explicit and simple. Update them when behavior changes.
 
 Document with names. In comments, leave the "why" — the reasoning behind a choice.
+
+List each web source on its own line in plain text, using the page title and full URL as shown below. Do not use quotation marks, backticks, Markdown blockquotes, or Markdown links to format the source line.
+
+Example Page: https://example.com/page
+
+For harness design, evaluation, or improvement across projects, consult the relevant sections of `~/box/workspace/principles/README.md`. Distinguish the authors’ own words from our interpretation. Keep held-out examples and answers out of independent trials.
