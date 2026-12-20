@@ -23,6 +23,13 @@ java = "21"
 "aqua:earendil-works/pi" = "latest"
 node = "26"
 pnpm = "latest"
+aws-cli = { version = "latest", symlink_bins = "true" }
+gcloud = "latest"
+rclone = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "pnpm"]
+
+[env]
+# bootstrap.sh installs this versioned executable with uv.
+CLOUDSDK_PYTHON = "{{env.HOME}}/.local/bin/python3.13"

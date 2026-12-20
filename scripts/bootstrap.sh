@@ -51,7 +51,11 @@ fi
 "$DOTPATH/scripts/link.sh"
 
 # the mise config arrives with the links above
-PATH="$HOME/.local/bin:$PATH" mise install
+export PATH="$HOME/.local/bin:$PATH"
+mise install
+
+# Keep gcloud independent of the system and active project's Python.
+UV_PYTHON_BIN_DIR="$HOME/.local/bin" mise exec -- uv python install 3.13
 
 if [ -f "$DOTPATH/roles/$role/install.sh" ]; then
   bash "$DOTPATH/roles/$role/install.sh"

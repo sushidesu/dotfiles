@@ -14,7 +14,9 @@ git clone https://github.com/sushidesu/dotfiles.git ~/.dotfiles
 ~/.dotfiles/scripts/bootstrap.sh <laptop|server>
 ```
 
-`bootstrap.sh` records the role in `~/.config/dotfiles/role`, installs what `roles/common` and `roles/<role>` declare (`Brewfile`, `install.sh`), installs mise and its tools, and links the dotfiles. It is safe to rerun.
+`bootstrap.sh` records the role in `~/.config/dotfiles/role`, installs the tools declared by `roles/common` and `roles/<role>`, links the dotfiles, and installs mise and its tools. It is safe to rerun.
+
+Both roles use mise for AWS CLI, gcloud and rclone. Bootstrap uses uv to install `~/.local/bin/python3.13` for gcloud. When migrating, check `whence -pa aws aws_completer gcloud` for older installers' entries in `~/.local/bin` or shell startup files.
 
 Steps that need an account or a GUI stay manual:
 
