@@ -40,6 +40,12 @@ key = "prefix+t"
 type = "shell"
 command = "~/.local/bin/herdr plugin pane open --plugin sushidesu.tabpick --entrypoint open"
 
+# Copy the focused pane ID without a trailing newline for pasting into prompts.
+[[keys.command]]
+key = "prefix+y"
+type = "shell"
+command = "~/.local/bin/herdr pane current --current | plutil -extract result.pane.pane_id raw -n -o - - | pbcopy"
+
 # claude session manager: browse/resume/close claude sessions across
 # profiles (~/box/restore_sessions)
 [[keys.command]]
