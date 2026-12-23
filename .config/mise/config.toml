@@ -1,5 +1,4 @@
 [tools]
-"aqua:codex" = "latest"
 "cargo:atuin" = "latest"
 bat = "latest"
 "cargo:sushidesu/dotmux" = "latest"
@@ -23,6 +22,8 @@ java = "21"
 "aqua:earendil-works/pi" = "latest"
 node = "26"
 pnpm = "latest"
+codex = "latest"
+terraform = "latest"
 aws-cli = { version = "latest", symlink_bins = "true" }
 gcloud = "latest"
 rclone = "latest"
