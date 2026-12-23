@@ -9,7 +9,7 @@ settings.local.json
 
 .vscode/extensions
 .vscode/argv.json
-
+.vscode/agent-plugins/
 
 # Keep pi secrets and runtime state out of version control.
 .pi/agent/auth.json
