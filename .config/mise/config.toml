@@ -20,6 +20,8 @@ yarn = "1"
 uv = "latest"
 java = "21"
 "aqua:earendil-works/pi" = "latest"
+# 単体バイナリには skills get core が読むガイドが含まれない
+"npm:agent-browser" = "latest"
 node = "26"
 pnpm = "latest"
 codex = "latest"

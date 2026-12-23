@@ -14,6 +14,8 @@ Tests verify behavior. Keep them independent of implementation details — expli
 
 Document with names. In comments, leave the "why" — the reasoning behind a choice.
 
+ブラウザの操作には `agent-browser` を使う。初回の操作前に `agent-browser skills get core` を実行し、インストール済みのバージョンに対応する手順に従う
+
 List each web source on its own line in plain text, using the page title and full URL as shown below. Do not use quotation marks, backticks, Markdown blockquotes, or Markdown links to format the source line.
 
 Example Page: https://example.com/page

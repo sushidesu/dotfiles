@@ -20,6 +20,21 @@ Edit linked files in `~/.dotfiles`. After pulling or adding new link targets, ru
 
 Add CLI tools to `.config/mise/config.toml`. For tools outside mise, use `roles/common/` or `roles/<role>/`.
 
+### agent-browser
+
+両方の Mac で、mise が npm 版の CLI を、`agent-browser install` が Chrome をインストールします。操作手順は `home/AGENTS.md` から CLI 同梱のガイドを参照するため、`agent-browser/SKILL.md` の個別インストールは不要です。
+
+既存の Mac では、[旧リンクの移行](#migrating-from-whole-directory-links)時に、CLI のガイドを案内するだけの古い `agent-browser/SKILL.md` と、それを指すリンクは退避したままにします。移行後、次を実行します。
+
+```sh
+mise install npm:agent-browser
+mise exec -- agent-browser install
+mise which agent-browser
+mise exec -- agent-browser skills get core
+```
+
+`mise which` のパスに `installs/npm-agent-browser/` が含まれ、ガイドが表示されたら、使っていない旧版だけを削除できます。Homebrew 版は `brew uninstall agent-browser`、npm グローバル版はインストールした Node.js 環境で `npm uninstall -g agent-browser` を使います。
+
 ## Agent configuration
 
 Edit `home/AGENTS.md` for shared instructions. The work profile imports it and adds rules from `.claude-work/CLAUDE.md`.

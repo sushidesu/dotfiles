@@ -53,6 +53,7 @@ fi
 # the mise config arrives with the links above
 export PATH="$HOME/.local/bin:$PATH"
 mise install
+mise exec -- agent-browser install
 
 # Keep gcloud independent of the system and active project's Python.
 UV_PYTHON_BIN_DIR="$HOME/.local/bin" mise exec -- uv python install 3.13
